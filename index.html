@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111214">
+<meta name="description" content="AEGIS TEAM — CS2 esports team, academy, roster and tournament history.">
+<title>AEGIS TEAM — Official</title>
+<style>
+:root{--bg:#111214;--bg2:#17191c;--panel:#1b1e22;--panel2:#22262b;--line:#34383e;--text:#f1f1ef;--muted:#a3a6aa;--soft:#777c82;--white:#fff;--red:#e74737;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#111214eF;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.15em;font-size:13px}.brand img{width:43px;height:43px;object-fit:cover;border-radius:50%;border:1px solid #ffffff44}.navlinks{display:flex;align-items:center;gap:20px;color:#c0c2c5;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.navlinks a:hover{color:#fff}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;background:#e6e6e3;color:#151618;border:1px solid #e6e6e3;font-size:10px;font-weight:950;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{background:#fff;transform:translateY(-2px)}.btn.secondary{background:transparent;color:#eee;border-color:#555a60}.btn.secondary:hover{background:#292c30}.menu-btn{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 11px}
+.hero{min-height:670px;display:grid;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#111214 0%,#111214e8 45%,#11121480 100%),url('assets/aegis-logo.png') center right/ min(70vw,790px) auto no-repeat}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111214 0%,transparent 25%,transparent 80%,#11121455);pointer-events:none}.hero-inner{position:relative;z-index:1;padding:90px 0;max-width:720px}.eyebrow,.kicker{color:#c6c8ca;font-size:10px;font-weight:950;letter-spacing:.23em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:28px;height:2px;background:#ddd;margin:0 12px 3px 0}h1{font-size:clamp(58px,10vw,112px);line-height:.86;letter-spacing:-.075em;margin:24px 0;font-weight:1000}h1 span{color:#8e9399}.hero p{max-width:540px;color:#c0c3c6;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.micro{display:flex;gap:30px;margin-top:55px;color:#898e94;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:850}.micro b{display:block;color:#f4f4f2;font-size:16px;letter-spacing:0}
+section{padding:90px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}.kicker{color:#8f959b}.section-head h2{font-size:clamp(34px,5vw,55px);line-height:1;letter-spacing:-.06em;margin:10px 0 0}.section-head p{max-width:410px;color:var(--muted);margin:0;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.panel,.stat,.player,.tournament,.academy-card,.career-card,.contact-card,.lineup{background:var(--panel);border:1px solid var(--line)}.about-main{padding:34px;min-height:300px;position:relative;overflow:hidden}.about-main:after{content:"AEGIS";position:absolute;right:-8px;bottom:-45px;font-size:120px;font-weight:1000;letter-spacing:-.1em;color:#ffffff06}.about-main h3{font-size:25px;margin:0 0 12px}.about-main p{color:var(--muted);max-width:610px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.tag{border:1px solid #484d53;color:#d4d6d8;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:22px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}.stat strong{font-size:37px;letter-spacing:-.06em}.stat span{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.tournaments{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tournament{padding:21px 23px;display:flex;align-items:center;justify-content:space-between;gap:16px}.tournament h3{font-size:16px;margin:0}.tournament small{display:block;color:var(--soft);font-size:10px;margin-top:5px;text-transform:uppercase;letter-spacing:.1em}.result{white-space:nowrap;padding:7px 10px;background:#30343a;color:#eee;font-size:9px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}.result.champ{background:#e5e5e2;color:#151618}.result.live{border:1px solid #777;background:transparent;color:#ddd}
+.roster{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.player{overflow:hidden;transition:.2s}.player:hover{transform:translateY(-3px);border-color:#777d84}.player-top{height:100px;background:linear-gradient(135deg,#2b2f34,#191b1f);display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}.player-initial{font-size:31px;font-weight:1000;letter-spacing:-.07em;color:#e5e6e7}.player-number{font-size:30px;font-weight:1000;color:#ffffff12}.player-info{padding:18px}.player-info h3{margin:0;font-size:19px}.player-info .role{font-size:10px;color:#c1c5c9;font-weight:900;letter-spacing:.13em;text-transform:uppercase;margin:5px 0 12px}.player-info p{color:var(--muted);font-size:12px;margin:0}.player-info .status{display:inline-block;margin-top:13px;padding:5px 8px;border:1px solid #454a50;color:#c9cdd0;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.roster-group{margin:24px 0 13px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#aeb3b8;font-weight:950}
+.career-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.career-card{padding:23px}.career-card h3{margin:0 0 8px;font-size:20px}.career-card .role{font-size:10px;color:#c7cacf;font-weight:900;text-transform:uppercase;letter-spacing:.12em}.career-card p{color:var(--muted);font-size:12px;margin:12px 0 0}.career-card .history{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:#d0d2d4;font-size:12px}.career-card b{color:#fff}
+.academy-grid,.lineups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.academy-card{padding:27px}.academy-card .num{font-size:10px;color:#aeb3b8;font-weight:950;letter-spacing:.15em}.academy-card h3{font-size:23px;margin:12px 0 7px}.academy-card p,.academy-card li{font-size:13px;color:var(--muted)}.academy-card ul{padding-left:18px}.lineup{padding:22px}.map{height:120px;background:linear-gradient(135deg,#30343a,#1a1d21);border:1px solid #454a50;display:grid;place-items:center;margin-bottom:16px}.map span{font-size:13px;letter-spacing:.2em;font-weight:950;color:#e1e3e5}.lineup h3{margin:0 0 6px;font-size:18px}.lineup p{margin:0;color:var(--muted);font-size:12px}.lineup-foot{margin-top:17px;padding-top:12px;border-top:1px solid var(--line);font-size:9px;color:#92979d;letter-spacing:.12em;text-transform:uppercase}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:34px;background:var(--panel);border:1px solid var(--line)}.join h3{font-size:32px;line-height:1.05;margin:12px 0}.join p{color:var(--muted)}form{display:grid;gap:11px}input,select,textarea{width:100%;padding:13px;background:#111315;border:1px solid #41464d;color:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#aaa}textarea{min-height:100px;resize:vertical}.form-note,.notice{font-size:11px;color:#858b91}.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.contact-card{padding:22px}.contact-card span{display:block;color:#999fa5;font-size:9px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.contact-card strong{display:block;margin-top:7px;font-size:17px}footer{padding:26px 0;color:#858a90;font-size:10px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer-brand{color:white;font-weight:950;letter-spacing:.15em}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:#17191c;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.roster{grid-template-columns:repeat(2,1fr)}.hero{background-position:center right;background-size:auto 85%}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111214 0%,#111214e8 60%,#11121480)}}@media(max-width:600px){.wrap{width:calc(100% - 30px)}section{padding:68px 0}.section-head{display:block}.section-head p{margin-top:14px}.about-grid,.join{grid-template-columns:1fr}.tournaments,.career-list,.academy-grid,.lineups,.contact-grid{grid-template-columns:1fr}.roster{grid-template-columns:1fr 1fr}.player-top{height:80px}.player-info{padding:14px}.hero{min-height:610px}.hero-inner{padding:70px 0}.micro{gap:15px;flex-wrap:wrap}.about-main{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><img src="assets/aegis-logo.png" alt="AEGIS logo"><span>AEGIS TEAM</span></a>
+<nav class="navlinks" id="navlinks"><a href="#about">О команде</a><a href="#tournaments">Турниры</a><a href="#roster">Состав</a><a href="#career">Карьера</a><a href="#academy">Академия</a><a href="#lineups">Обучение</a></nav>
+<a class="nav-cta" href="https://discord.gg/HNrwvedjw" target="_blank" rel="noopener">Discord ↗</a><button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-inner">
+<div class="eyebrow">Counter-Strike 2 · Since the beginning</div>
+<h1>AEGIS<br><span>TEAM.</span></h1>
+<p>Одна история. Несколько поколений состава. Общая цель — становиться сильнее и добиваться результата вместе.</p>
+<div class="hero-actions"><a class="btn" href="#roster">Наш состав</a><a class="btn secondary" href="https://discord.gg/HNrwvedjw" target="_blank" rel="noopener">Присоединиться к Discord ↗</a></div>
+<div class="micro"><div><b>TEAM</b> Единство</div><div><b>WORK</b> Дисциплина</div><div><b>RESULT</b> Результат</div></div>
+</div></div></section>
+
+<section id="about"><div class="wrap">
+<div class="section-head"><div><div class="kicker">01 / About us</div><h2>Наша история.</h2></div><p>AEGIS TEAM — это не только нынешнее название, но и продолжение общей командной истории.</p></div>
+<div class="about-grid"><div class="about-main panel"><h3>Что такое AEGIS TEAM?</h3>
+<p>AEGIS TEAM — команда по Counter-Strike 2, построенная на командной игре, дисциплине и постоянном развитии. Мы ценим вклад каждого игрока, работаем над взаимопониманием и стремимся подтверждать амбиции результатами.</p>
+<p><b>Team Warborn</b> и <b>Tikonkline</b> — прежние названия этой же команды. AEGIS TEAM является ребрендингом и продолжением проекта, а не отдельной историей с нуля.</p>
+<div class="tags"><span class="tag">Teamplay</span><span class="tag">Discipline</span><span class="tag">Progress</span><span class="tag">Legacy</span></div></div>
+<div class="stats"><div class="stat"><strong>2026</strong><span>Новая глава — AEGIS</span></div><div class="stat"><strong>3</strong><span>Этапа истории: DS / Tikonkline / Warborn</span></div><div class="stat"><strong>CS2</strong><span>Основная дисциплина</span></div><div class="stat"><strong>ONE</strong><span>Одна командная история</span></div></div></div>
+</div></section>
+
+<section id="tournaments"><div class="wrap">
+<div class="section-head"><div><div class="kicker">02 / Achievements</div><h2>Турнирная история.</h2></div><p>Результаты команды — часть общей истории AEGIS и её предыдущих названий.</p></div>
+<div class="tournaments">
+<div class="tournament"><div><h3>BOOST TV SEASON 1</h3><small>Турнир · Победитель</small></div><span class="result champ">Чемпионы</span></div>
+<div class="tournament"><div><h3>F2F Cup</h3><small>Турнир · Финальная стадия</small></div><span class="result">Гранд-финалисты</span></div>
+<div class="tournament"><div><h3>AHLTV Tournament</h3><small>Турнир · Финальная стадия</small></div><span class="result">Гранд-финалисты</span></div>
+<div class="tournament"><div><h3>Agr3Dd x AHLTV Tour</h3><small>Турнир · Плей-офф</small></div><span class="result">Полуфиналисты</span></div>
+<div class="tournament"><div><h3>BOOST TV WINTER CUP 2026</h3><small>Турнир · Статус обновляется</small></div><span class="result live">Идёт сейчас</span></div>
+</div></div></section>
+
+<section id="roster"><div class="wrap">
+<div class="section-head"><div><div class="kicker">03 / Roster</div><h2>Игроки AEGIS.</h2></div><p>Текущий состав, запасные игроки и академия. Роли указаны по предоставленной информации.</p></div>
+<div class="roster-group">Основной состав</div><div class="roster">
+<article class="player"><div class="player-top"><span class="player-initial">UF</span><span class="player-number">01</span></div><div class="player-info"><h3>unfair</h3><div class="role">Rifler · AWPer</div><p>Чемпион BOOST TV SEASON 1</p><span class="status">Main roster</span></div></article>
+<article class="player"><div class="player-top"><span class="player-initial">SP</span><span class="player-number">02</span></div><div class="player-info"><h3>spiral <small>(TOPIK)</small></h3><div class="role">Rifler</div><p>Чемпион BOOST TV SEASON 1</p><span class="status">Main roster</span></div></article>
+<article class="player"><div class="player-top"><span class="player-initial">NS</span><span class="player-number">03</span></div><div class="player-info"><h3>NS</h3><div class="role">AWPer</div><p>Чемпион BOOST TV SEASON 1</p><span class="status">Main roster</span></div></article>
+<article class="player"><div class="player-top"><span class="player-initial">AR</span><span class="player-number">04</span></div><div class="player-info"><h3>Ares</h3><div class="role">Entry-fragger · Lurker</div><p>Чемпион BOOST TV SEASON 1</p><span class="status">Main roster</span></div></article>
+<article class="player"><div class="player-top"><span class="player-initial">MV</span><span class="player-number">05</span></div><div class="player-info"><h3>mrf_vlad</h3><div class="role">Rifler · Lurker</div><p>AEGIS 2026</p><span class="status">Main roster</span></div></article>
+</div>
+<div class="roster-group">Запас</div><div class="roster">
+<article class="player"><div class="player-top"><span class="player-initial">JZ</span><span class="player-number">06</span></div><div class="player-info"><h3>Jaze_AM</h3><div class="role">Rifler</div><p>Team Warborn 2025 · AEGIS 2026</p><span class="status">Reserve</span></div></article>
+<article class="player"><div class="player-top"><span class="player-initial">TJ</span><span class="player-number">07</span></div><div class="player-info"><h3>tojikagari</h3><div class="role">Rifler</div><p>Tikonkline 2023 · Team Warborn 2025 · AEGIS 2026</p><span class="status">Reserve</span></div></article>
+</div>
+<div class="roster-group">Академия</div><div class="roster">
+<article class="player"><div class="player-top"><span class="player-initial">K1</span><span class="player-number">08</span></div><div class="player-info"><h3>kuch1k1</h3><div class="role">Новичок · Развитие</div><p>AEGIS Academy 2026</p><span class="status">Academy</span></div></article>
+</div>
+<div class="roster-group">Ветеран команды</div><div class="roster">
+<article class="player"><div class="player-top"><span class="player-initial">1N</span><span class="player-number">09</span></div><div class="player-info"><h3>1ntrone</h3><div class="role">IGL · AWPer · Rifler</div><p>Dark Soul Spirit · Tikonkline · Team Warborn · AEGIS</p><span class="status">Team legacy</span></div></article>
+</div>
+</div></section>
+
+<section id="career"><div class="wrap">
+<div class="section-head"><div><div class="kicker">04 / Player careers</div><h2>Карьера игроков.</h2></div><p>Командная история и достижения каждого игрока. Прошлые названия отражают развитие одного проекта.</p></div>
+<div class="career-list">
+<article class="career-card"><h3>unfair</h3><div class="role">Rifler · AWPer</div><div class="history"><b>Команды:</b> No team → AEGIS 2026<br><b>Достижения:</b> Чемпион BOOST TV SEASON 1</div></article>
+<article class="career-card"><h3>spiral (TOPIK)</h3><div class="role">Rifler</div><div class="history"><b>Команды:</b> No team → AEGIS 2026<br><b>Достижения:</b> Чемпион BOOST TV SEASON 1</div></article>
+<article class="career-card"><h3>NS</h3><div class="role">AWPer</div><div class="history"><b>Команды:</b> No team → AEGIS 2026<br><b>Достижения:</b> Чемпион BOOST TV SEASON 1</div></article>
+<article class="career-card"><h3>Ares</h3><div class="role">Entry-fragger · Lurker</div><div class="history"><b>Команды:</b> No team → AEGIS 2026<br><b>Достижения:</b> Чемпион BOOST TV SEASON 1</div></article>
+<article class="career-card"><h3>mrf_vlad</h3><div class="role">Rifler · Lurker</div><div class="history"><b>Команды:</b> No team → AEGIS 2026</div></article>
+<article class="career-card"><h3>Jaze_AM</h3><div class="role">Rifler</div><div class="history"><b>Команды:</b> No team → Team Warborn 2025 → AEGIS 2026 (запас)</div></article>
+<article class="career-card"><h3>kuch1k1</h3><div class="role">Новичок в CS</div><div class="history"><b>Команды:</b> No team → AEGIS 2026 (академия)</div></article>
+<article class="career-card"><h3>1ntrone</h3><div class="role">IGL · AWPer · Rifler</div><div class="history"><b>Команды:</b> No team → Dark Soul Spirit (2015/16) → Tikonkline (2017–2023) → Team Warborn (2024/26) → AEGIS 2026<br><br><b>Достижения:</b> Чемпион BOOST TV SEASON 1; полуфиналист LAN Major 2016; чемпион LAN Major 2019; гранд-финалист LAN Major 2022; бронзовый призёр LAN Major 2024.</div></article>
+<article class="career-card"><h3>tojikagari</h3><div class="role">Rifler</div><div class="history"><b>Команды:</b> No team → Tikonkline 2023 → Team Warborn 2025 → AEGIS 2026 (запас)</div></article>
+</div></div></section>
+
+<section id="academy"><div class="wrap">
+<div class="section-head"><div><div class="kicker">05 / Aegis Academy</div><h2>Начни свой путь.</h2></div><p>Академия — точка входа для игроков, которые хотят учиться, тренироваться и со временем попасть в основной состав.</p></div>
+<div class="academy-grid"><article class="academy-card"><div class="num">01 — APPLICATION</div><h3>Подай заявку</h3><p>Расскажи о себе, своём опыте и целях. Важны желание развиваться, адекватная коммуникация и готовность работать в команде.</p><ul><li>Игровой ник и возраст</li><li>Ранг / Premier rating</li><li>Предпочитаемая роль</li><li>Расписание и доступность</li></ul></article><article class="academy-card"><div class="num">02 — DEVELOPMENT</div><h3>Развивайся с AEGIS</h3><p>Тренировки и обратная связь помогают освоить командную игру и подготовиться к более серьёзным матчам.</p><ul><li>Разбор демок и ошибок</li><li>Коммуникация и принятие решений</li><li>Понимание ролей и командных задач</li><li>Практика и командная дисциплина</li></ul></article></div>
+</div></section>
+
+<section id="lineups"><div class="wrap">
+<div class="section-head"><div><div class="kicker">06 / Knowledge base</div><h2>Тактики и раскидки.</h2></div><p>Обучающий раздел для будущих гайдов AEGIS: карты, полезные гранаты, командные сценарии и разборы.</p></div>
+<div class="lineups"><article class="lineup"><div class="map"><span>MIRAGE</span></div><h3>Mirage — гранаты и контроль карты</h3><p>Соберите здесь смоки, флешки и молотовы с видео или скриншотами позиций.</p><div class="lineup-foot">Обучающий материал · В разработке</div></article><article class="lineup"><div class="map"><span>INFERNO</span></div><h3>Inferno — командные выходы</h3><p>Подборка командных раскидок, таймингов и вариантов занятия ключевых зон.</p><div class="lineup-foot">Обучающий материал · В разработке</div></article><article class="lineup"><div class="map"><span>ANCIENT</span></div><h3>Ancient — контроль пространства</h3><p>Тактические заметки и гранаты для командной игры на карте Ancient.</p><div class="lineup-foot">Обучающий материал · В разработке</div></article><article class="lineup"><div class="map"><span>ANUBIS</span></div><h3>Anubis — база команды</h3><p>Место для ваших заготовок, сетапов на защите и вариантов атаки.</p><div class="lineup-foot">Обучающий материал · В разработке</div></article></div>
+</div></section>
+
+<section id="join"><div class="wrap"><div class="join"><div><div class="kicker">07 / Join AEGIS</div><h3>Готов стать частью команды?</h3><p>Заполни заявку в академию AEGIS. Укажи игровой ник, контакты, роль и расскажи о своих целях.</p><div class="tags"><span class="tag">Respect</span><span class="tag">Activity</span><span class="tag">Growth</span></div></div>
+<form id="joinForm"><input name="nickname" placeholder="Игровой ник" required><input name="contact" placeholder="Discord / Telegram" required><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input name="age" type="number" min="13" max="99" placeholder="Возраст" required><input name="rank" placeholder="Ранг / Premier"></div><select name="role"><option value="">Желаемая роль</option><option>Rifler</option><option>AWPer</option><option>Entry-fragger</option><option>Support</option><option>IGL</option><option>Новичок / Академия</option></select><textarea name="about" placeholder="Опыт, цели и немного о себе..." required></textarea><button class="btn" type="submit">Подготовить заявку ↗</button><div class="form-note">Заявка будет подготовлена через почтовое приложение. Для автоматической отправки подключите форму к сервису.</div></form>
+</div></div></section>
+<section id="contact"><div class="wrap"><div class="section-head"><div><div class="kicker">08 / Community</div><h2>Будь на связи.</h2></div><p>Присоединяйся к сообществу AEGIS TEAM.</p></div><div class="contact-grid"><a class="contact-card" href="https://discord.gg/HNrwvedjw" target="_blank" rel="noopener"><span>Official Discord</span><strong>discord.gg/HNrwvedjw ↗</strong></a><div class="contact-card"><span>Team identity</span><strong>AEGIS TEAM · CS2</strong></div></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span class="footer-brand">AEGIS TEAM</span><span>One legacy. One team.</span><span>© <span id="year"></span> AEGIS TEAM</span></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+// Замени адрес на официальную почту команды, чтобы заявки открывались адресно.
+const TEAM_EMAIL='your-team-email@example.com';
+document.getElementById('joinForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.currentTarget);
+ const body=['Заявка в AEGIS TEAM Academy','',`Ник: ${d.get('nickname')}`,`Контакт: ${d.get('contact')}`,`Возраст: ${d.get('age')}`,`Ранг: ${d.get('rank')||'Не указан'}`,`Роль: ${d.get('role')||'Не выбрана'}`,'','О себе:',d.get('about')].join('\n');
+ if(TEAM_EMAIL==='your-team-email@example.com'){alert('Укажи почту команды в index.html — найди TEAM_EMAIL.');return;}
+ location.href=`mailto:${TEAM_EMAIL}?subject=${encodeURIComponent('Заявка в AEGIS TEAM Academy')}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body></html>
