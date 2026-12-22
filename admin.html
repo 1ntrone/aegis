@@ -1,1 +1,270 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0f11"><title>Админ-панель — AEGIS TEAM</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="site-head"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/aegis-logo.png" alt="AEGIS"><span>AEGIS TEAM</span></a><button class="mobile-toggle" aria-label="Открыть меню">☰</button><nav class="navlinks"><a href="index.html">Главная</a><a href="roster.html">Состав</a><a href="matches.html">Матчи</a><a href="tournaments.html">Турниры</a><a href="lineups.html">Раскидки</a><a href="career.html">История</a><a href="apply.html">Заявка</a></nav><a class="nav-cta" href="https://discord.gg/HNrwvedjw" target="_blank" rel="noopener">Discord ↗</a></div></header><main><section class="section"><div class="wrap"><div class="eyebrow">Private management</div><h1 class="page-title">АДМИН-ПАНЕЛЬ</h1><div class="notice">Защита паролем работает только после подключения серверной части. Пароль хранится в секретах Cloudflare, а не в HTML/JavaScript. До настройки API панель не открывает управление.</div><div class="panel" style="margin-top:16px;max-width:620px"><form class="form" id="login"><label>Пароль администратора<input id="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Войти</button><p id="loginStatus" class="mini">Подключи backend согласно README.</p></form><div id="adminTools" hidden><h3>Управление контентом</h3><p class="muted">После входа через API здесь появятся заявки, игроки, матчи, турниры и настройки оформления.</p><button class="btn alt" id="loadApps">Загрузить заявки</button><pre id="apps" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><h3>Контент сайта (JSON)</h3><p class="muted">Через этот редактор можно хранить списки игроков, матчей, турниров и тему в общей базе. Для автоматического отображения на всех публичных страницах нужно подключить чтение /api/data в их скрипты.</p><textarea id="contentJson" style="width:100%;min-height:220px;background:#0d1012;color:white;border:1px solid #394149;padding:12px" placeholder="Здесь появится JSON сайта"></textarea><div class="actions"><button class="btn alt" id="loadData" type="button">Загрузить данные</button><button class="btn" id="saveData" type="button">Сохранить данные</button></div><p id="dataStatus" class="mini"></p></div></div></div></section></main><script src="assets/config.js"></script>document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const p=document.getElementById('password').value;try{const r=await fetch(API+'/api/admin/check',{headers:{'x-admin-password':p}});if(!r.ok)throw Error();sessionStorage.setItem('aegisAdminPassword',p);document.getElementById('adminTools').hidden=false;document.getElementById('loginStatus').textContent='Доступ подтверждён.'}catch(x){document.getElementById('loginStatus').textContent='Сервер не подключён или пароль неверный.'}});document.getElementById('loadData').addEventListener('click',async()=>{const p=sessionStorage.getItem('aegisAdminPassword');try{const r=await fetch(API+'/api/data',{headers:{'x-admin-password':p}});if(!r.ok)throw Error();document.getElementById('contentJson').value=JSON.stringify(await r.json(),null,2);document.getElementById('dataStatus').textContent='Данные загружены.'}catch(e){document.getElementById('dataStatus').textContent='Не удалось загрузить данные.'}});document.getElementById('saveData').addEventListener('click',async()=>{const p=sessionStorage.getItem('aegisAdminPassword');try{const d=JSON.parse(document.getElementById('contentJson').value);const r=await fetch(API+'/api/data',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':p},body:JSON.stringify(d)});if(!r.ok)throw Error();document.getElementById('dataStatus').textContent='Данные сохранены в базе.'}catch(e){document.getElementById('dataStatus').textContent='Ошибка сохранения: проверь JSON и API.'}});document.getElementById('loadApps').addEventListener('click',async()=>{const p=sessionStorage.getItem('aegisAdminPassword');try{const r=await fetch(API+'/api/applications',{headers:{'x-admin-password':p}});if(!r.ok)throw Error();document.getElementById('apps').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.getElementById('apps').textContent='Не удалось получить заявки: проверь API.'}});</script><footer class="footer"><div class="wrap">AEGIS TEAM · Counter-Strike 2 <span style="float:right"><a href="admin.html">ADMIN</a></span></div></footer><script src="assets/site.js"><script>const API=window.AEGIS_API||'';</script></body></html>
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0f11">
+<title>Админ-панель — AEGIS TEAM</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+
+<header class="site-head">
+<div class="wrap nav">
+<a class="brand" href="index.html">
+<img src="assets/aegis-logo.png" alt="AEGIS">
+<span>AEGIS TEAM</span>
+</a>
+
+<button class="mobile-toggle" aria-label="Открыть меню">☰</button>
+
+<nav class="navlinks">
+<a href="index.html">Главная</a>
+<a href="roster.html">Состав</a>
+<a href="matches.html">Матчи</a>
+<a href="tournaments.html">Турниры</a>
+<a href="lineups.html">Раскидки</a>
+<a href="career.html">История</a>
+<a href="apply.html">Заявка</a>
+</nav>
+
+<a class="nav-cta" href="https://discord.gg/HNrwvedjw" target="_blank" rel="noopener">Discord ↗</a>
+</div>
+</header>
+
+<main>
+<section class="section">
+<div class="wrap">
+
+<div class="eyebrow">Private management</div>
+<h1 class="page-title">АДМИН-ПАНЕЛЬ</h1>
+
+<div class="notice">
+Защищённая панель управления AEGIS TEAM.
+Авторизация выполняется через Cloudflare Worker.
+</div>
+
+<div class="panel" style="margin-top:16px;max-width:720px">
+
+<form class="form" id="login">
+<label>
+Пароль администратора
+<input id="password" type="password" autocomplete="current-password" required>
+</label>
+
+<button class="btn" type="submit">Войти</button>
+<p id="loginStatus" class="mini">Ожидание авторизации...</p>
+</form>
+
+<div id="adminTools" hidden>
+
+<h3>Управление</h3>
+
+<p class="muted">
+Ты вошёл в панель управления AEGIS TEAM.
+</p>
+
+<div class="actions">
+<button class="btn alt" id="loadApps" type="button">Загрузить заявки</button>
+<button class="btn alt" id="loadData" type="button">Загрузить данные</button>
+<button class="btn" id="logout" type="button">Выйти</button>
+</div>
+
+<h3>Заявки игроков</h3>
+<pre id="apps" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+
+<h3>Редактор данных сайта</h3>
+
+<p class="muted">
+Здесь можно редактировать JSON с игроками, матчами, турнирами и оформлением.
+</p>
+
+<textarea
+id="contentJson"
+style="width:100%;min-height:280px;background:#0d1012;color:white;border:1px solid #394149;padding:12px"
+placeholder="Здесь появится JSON сайта"
+></textarea>
+
+<div class="actions">
+<button class="btn" id="saveData" type="button">Сохранить изменения</button>
+</div>
+
+<p id="dataStatus" class="mini"></p>
+
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="wrap">
+AEGIS TEAM · Counter-Strike 2
+<span style="float:right"><a href="admin.html">ADMIN</a></span>
+</div>
+</footer>
+
+<script src="assets/config.js"></script>
+
+<script>
+const API = window.AEGIS_API || '';
+
+const login = document.getElementById('login');
+const password = document.getElementById('password');
+const tools = document.getElementById('adminTools');
+const status = document.getElementById('loginStatus');
+
+function getPassword() {
+    return sessionStorage.getItem('aegisAdminPassword');
+}
+
+async function checkPassword(p) {
+    const response = await fetch(API + '/api/admin/check', {
+        headers: {
+            'x-admin-password': p
+        }
+    });
+
+    return response.ok;
+}
+
+login.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    if (!API) {
+        status.textContent = 'Ошибка: config.js не подключён.';
+        return;
+    }
+
+    status.textContent = 'Проверяем пароль...';
+
+    try {
+        const p = password.value;
+        const valid = await checkPassword(p);
+
+        if (!valid) {
+            throw new Error('Неверный пароль');
+        }
+
+        sessionStorage.setItem('aegisAdminPassword', p);
+
+        tools.hidden = false;
+        login.hidden = true;
+
+        status.textContent = 'Доступ подтверждён.';
+    } catch (error) {
+        status.textContent = 'Ошибка входа: пароль неверный или сервер недоступен.';
+    }
+});
+
+document.getElementById('logout').addEventListener('click', function() {
+    sessionStorage.removeItem('aegisAdminPassword');
+    tools.hidden = true;
+    login.hidden = false;
+    password.value = '';
+    status.textContent = 'Вы вышли из панели.';
+});
+
+document.getElementById('loadApps').addEventListener('click', async function() {
+    const p = getPassword();
+
+    try {
+        const response = await fetch(API + '/api/applications', {
+            headers: {
+                'x-admin-password': p
+            }
+        });
+
+        if (!response.ok) throw new Error();
+
+        const applications = await response.json();
+
+        document.getElementById('apps').textContent =
+            JSON.stringify(applications, null, 2);
+
+    } catch (error) {
+        document.getElementById('apps').textContent =
+            'Не удалось загрузить заявки.';
+    }
+});
+
+document.getElementById('loadData').addEventListener('click', async function() {
+    const p = getPassword();
+
+    try {
+        const response = await fetch(API + '/api/data', {
+            headers: {
+                'x-admin-password': p
+            }
+        });
+
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+
+        document.getElementById('contentJson').value =
+            JSON.stringify(data, null, 2);
+
+        document.getElementById('dataStatus').textContent =
+            'Данные успешно загружены.';
+
+    } catch (error) {
+        document.getElementById('dataStatus').textContent =
+            'Ошибка загрузки данных.';
+    }
+});
+
+document.getElementById('saveData').addEventListener('click', async function() {
+    const p = getPassword();
+
+    try {
+        const data = JSON.parse(
+            document.getElementById('contentJson').value
+        );
+
+        const response = await fetch(API + '/api/data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-admin-password': p
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) throw new Error();
+
+        document.getElementById('dataStatus').textContent =
+            'Изменения сохранены в Cloudflare KV.';
+
+    } catch (error) {
+        document.getElementById('dataStatus').textContent =
+            'Ошибка сохранения. Проверь JSON и подключение.';
+    }
+});
+
+// Проверка существующей сессии
+(async function() {
+    const p = getPassword();
+
+    if (!p || !API) return;
+
+    try {
+        if (await checkPassword(p)) {
+            tools.hidden = false;
+            login.hidden = true;
+            status.textContent = 'Сессия восстановлена.';
+        } else {
+            sessionStorage.removeItem('aegisAdminPassword');
+        }
+    } catch (error) {
+        status.textContent = 'Сервер временно недоступен.';
+    }
+})();
+</script>
+
+<script src="assets/site.js"></script>
+
+</body>
+</html>
